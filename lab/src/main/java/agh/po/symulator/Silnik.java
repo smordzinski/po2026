@@ -12,6 +12,10 @@ public class Silnik extends Komponent{
         obroty = 0;
     }
 
+    public int getObroty(){
+        return obroty;
+    }
+
     public Silnik(String nazwa, int waga, float cena, int maxObroty){
         super(nazwa, waga, cena);
         this.obroty = 0;

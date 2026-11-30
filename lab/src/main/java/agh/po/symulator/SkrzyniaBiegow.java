@@ -6,19 +6,31 @@ public class SkrzyniaBiegow extends Komponent{
 
     Sprzeglo sprzeglo;
 
-    public void zwiekszBieg(){
+    public void zwiekszBieg() throws Exception{
+        if(sprzeglo.getStanSprzegla() == false) {
+            throw new Exception("Sprzeglo musi byc wcisniete!");
+        }
+
         if (aktualnyBieg < iloscBiegow){
             aktualnyBieg++;
         }
     }
 
-    public void zmniejszBieg(){
+    public void zmniejszBieg() throws Exception{
+        if(sprzeglo.getStanSprzegla() == false) {
+            throw new Exception("Sprzeglo musi byc wcisniete!");
+        }
+
         if (aktualnyBieg>0){
             aktualnyBieg--;
         }
     }
 
-    public void ustawBieg(int bieg){
+    public void ustawBieg(int bieg) throws Exception{
+        if(sprzeglo.getStanSprzegla() == false) {
+            throw new Exception("Sprzeglo musi byc wcisniete!");
+        }
+
         if (bieg >= 0 && bieg <= iloscBiegow){
             aktualnyBieg = bieg;
         }
