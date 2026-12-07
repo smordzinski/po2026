@@ -30,7 +30,11 @@ public class Samochod {
         manualna.sprzeglo.wcisnij();
         manualna.ustawBieg(4);
         System.out.println("Aktualny bieg: " + opel.skrzynia.getAktualnyBieg());
-        opel.skrzynia.zmniejszBieg();
+        try {
+            opel.skrzynia.zmniejszBieg();
+        } catch (Exception e) {
+            System.out.println("Błąd zmiany biegu.");
+        }
         System.out.println("Aktualny bieg: " + opel.skrzynia.getAktualnyBieg());
         System.out.println("Stan sprzegla: " + cierne.getStanSprzegla());
         manualna.sprzeglo.zwolnij();
