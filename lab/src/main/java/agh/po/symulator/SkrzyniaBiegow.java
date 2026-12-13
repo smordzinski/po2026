@@ -32,6 +32,29 @@ public class SkrzyniaBiegow extends Komponent{
         }
     }
 
+    public double getAktualnePrzelozenie() {
+        if (sprzeglo != null && sprzeglo.getStanSprzegla()) {
+            return 0.0;
+        }
+
+        switch (aktualnyBieg) {
+            case 1:
+                return 0.2;
+            case 2:
+                return 0.4;
+            case 3:
+                return 0.6;
+            case 4:
+                return 0.8;
+            case 5:
+                return 1.0;
+            case 6:
+                return 1.2;
+            default:
+                return 0.0;
+        }
+    }
+
     public int getAktualnyBieg() {
         return aktualnyBieg;
     }
