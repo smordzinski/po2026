@@ -5,8 +5,8 @@ public class Pozycja {
     private double y;
 
     public Pozycja() {
-        this.x = 0;
-        this.y = 0;
+        this.x = 0.0;
+        this.y = 0.0;
     }
 
     public Pozycja(double x, double y){
@@ -31,7 +31,7 @@ public class Pozycja {
         return y;
     }
 
-    public void przemiesc(double dt, double V, Pozycja cel) {
+    public void przemiesc(double dt, double v, Pozycja cel) {
         if(cel == null) {
             return;
         }
@@ -39,7 +39,7 @@ public class Pozycja {
         double dx = cel.getX() - x;
         double dy = cel.getY() - y;
         double odleglosc = Math.sqrt(dx*dx + dy*dy);
-        double krok = V*dt;
+        double krok = v*dt;
 
         if(odleglosc <= krok) {
             x = cel.getX();
