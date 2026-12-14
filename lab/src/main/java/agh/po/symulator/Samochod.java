@@ -47,7 +47,7 @@ public class Samochod {
     }
 
     public int getWaga() {
-        return silnik.getWaga() + skrzynia.getWaga() + skrzynia.sprzeglo.getWaga();
+        return silnik.getWaga() + skrzynia.getWaga() + skrzynia.getSprzeglo().getWaga();
     }
 
     public String toString() {

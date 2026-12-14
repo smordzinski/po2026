@@ -136,7 +136,32 @@ public class SamochodController {
     }
 
     private void refresh() {
-        if (samochod == null) return;
+        if (samochod == null) {
+            modelTextField.clear();
+            nrRejestracyjnyTextField.clear();
+            wagaSamochoduTextField.clear();
+            predkoscTextField.clear();
+
+            skrzyniaNazwaTextField.clear();
+            skrzyniaCenaTextField.clear();
+            skrzyniaWagaTextField.clear();
+            biegTextField.clear();
+
+            silnikNazwaTextField.clear();
+            silnikCenaTextField.clear();
+            silnikWagaTextField.clear();
+            obrotyTextField.clear();
+
+            sprzegloNazwaTextField.clear();
+            sprzegloCenaTextField.clear();
+            sprzegloWagaTextField.clear();
+            sprzegloStanTextField.clear();
+
+            carBox.setVisible(false);
+            return;
+        }
+
+        carBox.setVisible(true);
 
         modelTextField.setText(samochod.getModel());
         nrRejestracyjnyTextField.setText(samochod.getNrRej());
@@ -158,15 +183,12 @@ public class SamochodController {
         sprzegloWagaTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
         sprzegloStanTextField.setText(samochod.getSkrzynia().getSprzeglo().getStanSprzegla() ? "wciśnięte" : "zwolnione");
 
-        carImageView.setTranslateX(samochod.getPozycja().getX());
-        carImageView.setTranslateY(samochod.getPozycja().getY());
+        carBox.setTranslateX(samochod.getPozycja().getX());
+        carBox.setTranslateY(samochod.getPozycja().getY());
     }
 
     @FXML
     public void initialize() {
-        carImageView.setTranslateX(0);
-        carImageView.setTranslateY(0);
-
         Sprzeglo sprzeglo1 = new Sprzeglo("Cierne", 10, 1500);
         SkrzyniaBiegow skrzynia1 = new SkrzyniaBiegow("Manualna", 40, 7000, sprzeglo1);
         Silnik silnik1 = new Silnik("Diesel", 140, 3000, 5000);
