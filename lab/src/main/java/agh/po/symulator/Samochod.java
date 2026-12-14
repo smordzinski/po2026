@@ -1,9 +1,17 @@
 package agh.po.symulator;
 
 public class Samochod {
+    private static final double A = 0.01;
+
     Silnik silnik;
     SkrzyniaBiegow skrzynia;
     Pozycja pozycja;
+
+    public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja pozycja){
+        this.silnik = silnik;
+        this.skrzynia = skrzynia;
+        this.pozycja = pozycja;
+    }
 
     public void wlacz(){
         silnik.uruchom();
@@ -14,15 +22,13 @@ public class Samochod {
         skrzynia.ustawBieg(0);
     }
 
-    public double getAktualnaPredkosc(){
-        double A = 0.01;
+    public double getAktualnaPredkosc() {
         return A * silnik.getObroty() * skrzynia.getAktualnePrzelozenie();
     }
 
-    public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja pozycja){
-        this.silnik = silnik;
-        this.skrzynia = skrzynia;
-        this.pozycja = pozycja;
+    public void wykonajKrokRuchu(double dt, Pozycja cel) {
+        double v = getAktualnaPredkosc();
+        pozycja.przemiesc(dt, v, cel);
     }
 
     public static void main(String[] args) {

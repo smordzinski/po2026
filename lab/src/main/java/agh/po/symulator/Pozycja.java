@@ -4,9 +4,23 @@ public class Pozycja {
     private double x;
     private double y;
 
+    public Pozycja() {
+        this.x = 0;
+        this.y = 0;
+    }
+
+    public Pozycja(double x, double y){
+        this.x=x;
+        this.y=y;
+    }
+
     public void aktualizujPozycje(double deltaX, double deltaY){
         x += deltaX;
         y += deltaY;
+    }
+
+    public String getPozycja(){
+        return "Aktualna pozycja: x = " + x + ", y= " + y;
     }
 
     public double getX(){
@@ -35,19 +49,4 @@ public class Pozycja {
             y += krok*(dy/odleglosc);
         }
     }
-
-    public String getPozycja(){
-        return "Aktualna pozycja: x = " + x + ", y= " + y;
-    }
-
-    public Pozycja() {
-        this.x = 0;
-        this.y = 0;
-    }
-
-    public Pozycja(double x, double y){
-        this.x=x;
-        this.y=y;
-    }
-
 }

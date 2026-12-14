@@ -7,7 +7,7 @@ public class SkrzyniaBiegow extends Komponent{
     Sprzeglo sprzeglo;
 
     public void zwiekszBieg() throws Exception{
-        if(sprzeglo.getStanSprzegla() == false) {
+        if(!sprzeglo.getStanSprzegla()) {
             throw new Exception("Sprzeglo musi byc wcisniete!");
         }
 
@@ -17,7 +17,7 @@ public class SkrzyniaBiegow extends Komponent{
     }
 
     public void zmniejszBieg() throws Exception{
-        if(sprzeglo.getStanSprzegla() == false) {
+        if(!sprzeglo.getStanSprzegla()) {
             throw new Exception("Sprzeglo musi byc wcisniete!");
         }
 
