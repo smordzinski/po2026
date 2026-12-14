@@ -1,8 +1,10 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
-import javafx.event.ActionEvent;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -39,7 +41,7 @@ public class SamochodController {
     @FXML public Button nacisnijSprzegloButton;
     @FXML public Button zwolnijSprzegloButton;
 
-    @FXML public ComboBox samochodComboBox;
+    @FXML public ComboBox<Samochod> samochodComboBox;
     @FXML public Button dodajNowyButton;
     @FXML public Button usunButton;
 
@@ -47,52 +49,156 @@ public class SamochodController {
     @FXML public VBox carBox;
     @FXML public ImageView carImageView;
 
-    private Sprzeglo sprzeglo = new Sprzeglo("cierne", 10, 1500);
-    private SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Skrzynia manualna", 40, 7000, sprzeglo);
-    private Silnik silnik = new Silnik("Diesel", 140, 3000, 5000);
-    private Pozycja wspolrzedne = new Pozycja();
-    private Samochod samochod = new Samochod(silnik, skrzynia, wspolrzedne, "Opel Mokka X", "TSZ 69439");
+    private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
+    private Samochod samochod;
 
     @FXML
     private void onWlaczButton() {
-        System.out.println("Włączono");
+        if (samochod == null) return;
         samochod.wlacz();
+        refresh();
     }
 
-    public void onWylaczButton(ActionEvent actionEvent) {
-        System.out.println("Wylączono");
+    @FXML
+    private void onWylaczButton() {
+        if (samochod == null) return;
         samochod.wylacz();
+        refresh();
     }
 
-    public void onZwiekszBiegButton(ActionEvent actionEvent) {
+    @FXML
+    private void onZwiekszBiegButton(){
+        if (samochod == null) return;
+        try {
+            samochod.getSkrzynia().zwiekszBieg();
+        } catch (Exception e) {
+            pokazBlad(e.getMessage());
+        }
+        refresh();
+    }
+
+    @FXML
+    private void onZmniejszBiegButton(){
+        if (samochod == null) return;
+        try {
+            samochod.getSkrzynia().zmniejszBieg();
+        } catch (Exception e) {
+            pokazBlad(e.getMessage());
+        }
+        refresh();
+    }
+
+    @FXML
+    private void onDodajGazuButton() {
+        if (samochod == null) return;
+        samochod.getSilnik().zwiekszObroty();
+        refresh();
+    }
+
+    @FXML
+    private void onUjmijGazuButton() {
+        if (samochod == null) return;
+        samochod.getSilnik().zmniejszObroty();
+        refresh();
+    }
+
+    @FXML
+    private void onNacisnijSprzegloButton() {
+        if (samochod == null) return;
+       samochod.getSkrzynia().getSprzeglo().wcisnij();
+        refresh();
+    }
+
+    @FXML
+    private void onZwolnijSprzegloButton() {
+        if (samochod == null) return;
+        samochod.getSkrzynia().getSprzeglo().zwolnij();
+        refresh();
+    }
+
+    @FXML
+    private void onDodajNowyButton() {
+        if (samochod == null) return;
         
     }
 
-    public void onZmniejszBiegButton(ActionEvent actionEvent) {
-        
+    @FXML
+    private void onUsunButton() {
+        if (samochod == null) return;
+        samochody.remove(samochod);
+        if (!samochody.isEmpty()) {
+            samochodComboBox.getSelectionModel().selectFirst();
+            samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+        } else {
+            samochod = null;
+        }
+        refresh();
     }
 
-    public void onDodajGazuButton(ActionEvent actionEvent) {
-        
+    private void refresh() {
+        if (samochod == null) return;
+
+        modelTextField.setText(samochod.getModel());
+        nrRejestracyjnyTextField.setText(samochod.getNrRej());
+        wagaSamochoduTextField.setText(String.valueOf(samochod.getWaga()));
+        predkoscTextField.setText(String.valueOf(samochod.getAktualnaPredkosc()));
+
+        skrzyniaNazwaTextField.setText(samochod.getSkrzynia().getNazwa());
+        skrzyniaCenaTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        skrzyniaWagaTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
+        biegTextField.setText(String.valueOf(samochod.getSkrzynia().getAktualnyBieg()));
+
+        silnikNazwaTextField.setText(samochod.getSilnik().getNazwa());
+        silnikCenaTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
+        silnikWagaTextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
+        obrotyTextField.setText(String.valueOf(samochod.getSilnik().getObroty()));
+
+        sprzegloNazwaTextField.setText(samochod.getSkrzynia().getSprzeglo().getNazwa());
+        sprzegloCenaTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
+        sprzegloWagaTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
+        sprzegloStanTextField.setText(samochod.getSkrzynia().getSprzeglo().getStanSprzegla() ? "wciśnięte" : "zwolnione");
+
+        carImageView.setTranslateX(samochod.getPozycja().getX());
+        carImageView.setTranslateY(samochod.getPozycja().getY());
     }
 
-    public void onUjmijGazuButton(ActionEvent actionEvent) {
-        
+    @FXML
+    public void initialize() {
+        carImageView.setTranslateX(0);
+        carImageView.setTranslateY(0);
+
+        Sprzeglo sprzeglo1 = new Sprzeglo("Cierne", 10, 1500);
+        SkrzyniaBiegow skrzynia1 = new SkrzyniaBiegow("Manualna", 40, 7000, sprzeglo1);
+        Silnik silnik1 = new Silnik("Diesel", 140, 3000, 5000);
+        samochody.add(new Samochod(silnik1, skrzynia1, new Pozycja(), "Opel Mokka X", "TSZ 69439"));
+
+        Sprzeglo sprzeglo2 = new Sprzeglo("Sportowe", 12, 2500);
+        SkrzyniaBiegow skrzynia2 = new SkrzyniaBiegow("Manualna Sport", 35, 9000, sprzeglo2);
+        Silnik silnik2 = new Silnik("Benzyna 2.0", 125, 4500, 6500);
+        samochody.add(new Samochod(silnik2, skrzynia2, new Pozycja(), "Audi A4", "KR 67890"));
+
+        Sprzeglo sprzeglo3 = new Sprzeglo("Standardowe", 8, 1250);
+        SkrzyniaBiegow skrzynia3 = new SkrzyniaBiegow("6-Biegowa", 38, 6000, sprzeglo3);
+        Silnik silnik3 = new Silnik("Benzyna 1.6", 110, 3800, 5500);
+        samochody.add(new Samochod(silnik3, skrzynia3, new Pozycja(), "Peugeot 208", "KR 12345"));
+
+        samochodComboBox.setItems(samochody);
+        samochodComboBox.getSelectionModel().selectFirst();
+        samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+
+        samochodComboBox.setOnAction(event -> {
+            samochod = samochodComboBox.getSelectionModel().getSelectedItem();
+            refresh();
+        });
+
+        refresh();
     }
 
-    public void onNacisnijSprzegloButton(ActionEvent actionEvent) {
-        
-    }
-
-    public void onZwolnijSprzegloButton(ActionEvent actionEvent) {
-        
-    }
-
-    public void onDodajNowyButton(ActionEvent actionEvent) {
-        
-    }
-
-    public void onUsunButton(ActionEvent actionEvent) {
-        
+    private void pokazBlad(String wiadomosc) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Błąd");
+        alert.setHeaderText(null);
+        alert.setContentText(wiadomosc);
+        alert.showAndWait();
     }
 }

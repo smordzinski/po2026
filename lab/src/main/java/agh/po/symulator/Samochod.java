@@ -26,12 +26,32 @@ public class Samochod {
         skrzynia.ustawBieg(0);
     }
 
+    public Silnik getSilnik() {
+        return silnik;
+    }
+
+    public SkrzyniaBiegow getSkrzynia() {
+        return skrzynia;
+    }
+
+    public Pozycja getPozycja() {
+        return pozycja;
+    }
+
     public String getModel() {
         return model;
     }
 
     public String getNrRej() {
         return nrRej;
+    }
+
+    public int getWaga() {
+        return silnik.getWaga() + skrzynia.getWaga() + skrzynia.sprzeglo.getWaga();
+    }
+
+    public String toString() {
+        return model + " (" + nrRej + ")";
     }
 
     public double getAktualnaPredkosc() {
@@ -50,7 +70,6 @@ public class Samochod {
         Pozycja aktualna = new Pozycja();
         Pozycja cel = new Pozycja(20,20);
         Samochod opel = new Samochod(diesel, manualna, aktualna, "Opel Mokka", "KR 12345");
-
 
         opel.wlacz();
         manualna.sprzeglo.wcisnij();
