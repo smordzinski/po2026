@@ -13,7 +13,7 @@ public class SkrzyniaBiegowTest {
 
         assertThrows(Exception.class, () -> skrzynia.zwiekszBieg());
 
-        sprzeglo.wcisnij();
+        sprzeglo.wcisnijSprzeglo();
         skrzynia.zwiekszBieg();
         assertEquals(1, skrzynia.getAktualnyBieg());
 
@@ -31,7 +31,7 @@ public class SkrzyniaBiegowTest {
 
         assertThrows(Exception.class, () -> skrzynia.zmniejszBieg());
 
-        sprzeglo.wcisnij();
+        sprzeglo.wcisnijSprzeglo();
         skrzynia.zwiekszBieg();
         skrzynia.zwiekszBieg();
 

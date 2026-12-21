@@ -30,7 +30,11 @@ public class SkrzyniaBiegow extends Komponent{
         }
     }
 
-    public void ustawBieg(int bieg){
+    public void ustawBieg(int bieg) throws Exception{
+        if(!sprzeglo.getStanSprzegla()) {
+            throw new Exception("Sprzeglo musi byc wcisniete!");
+        }
+
         if (bieg >= 0 && bieg <= iloscBiegow){
             aktualnyBieg = bieg;
         }

@@ -7,11 +7,11 @@ public class Sprzeglo extends Komponent{
         return stanSprzegla;
     }
 
-    public void wcisnij(){
+    public void wcisnijSprzeglo(){
         stanSprzegla = true;
     }
 
-    public void zwolnij(){
+    public void zwolnijSprzeglo(){
         stanSprzegla = false;
     }
 

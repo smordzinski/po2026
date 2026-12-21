@@ -14,11 +14,6 @@ public class Pozycja {
         this.y=y;
     }
 
-    public void aktualizujPozycje(double deltaX, double deltaY){
-        x += deltaX;
-        y += deltaY;
-    }
-
     public String getPozycja(){
         return "Aktualna pozycja: x = " + x + ", y= " + y;
     }
@@ -48,5 +43,11 @@ public class Pozycja {
             x += krok*(dx/odleglosc);
             y += krok*(dy/odleglosc);
         }
+    }
+
+    public boolean rowna(Pozycja inna) {
+        if (inna == null) return false;
+        double eps = 1e-3;
+        return Math.abs(this.x - inna.x) < eps && Math.abs(this.y - inna.y) < eps;
     }
 }
