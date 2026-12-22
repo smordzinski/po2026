@@ -125,7 +125,7 @@ public class SamochodController implements SamochodListener{
         stage.setScene(new Scene(loader.load()));
         stage.setTitle("Dodaj nowy samochód");
         DodajSamochodController ctrl = loader.getController();
-        //ctrl.setMainController(this);
+        ctrl.setMainController(this);
         stage.show();
     }
 
@@ -151,6 +151,21 @@ public class SamochodController implements SamochodListener{
         samochod = nowy;
         if (samochod != null) samochod.addListener(this);
         refresh();
+    }
+
+    public void dodajSamochod(Samochod nowy) {
+        samochody.add(nowy);
+        samochodComboBox.getSelectionModel().select(nowy);
+        ustawAktywny(nowy);
+    }
+
+    public boolean czyIstniejeNrRej(String nrRej) {
+        for (Samochod s : samochody) {
+            if (s.getNrRej().trim().equalsIgnoreCase(nrRej.trim())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void refresh() {
@@ -208,17 +223,17 @@ public class SamochodController implements SamochodListener{
     @FXML
     public void initialize() {
         Sprzeglo sprzeglo1 = new Sprzeglo("Cierne", 10, 1500);
-        SkrzyniaBiegow skrzynia1 = new SkrzyniaBiegow("Manualna", 40, 7000, sprzeglo1);
+        SkrzyniaBiegow skrzynia1 = new SkrzyniaBiegow("Manualna", 40, 7000, sprzeglo1, 6);
         Silnik silnik1 = new Silnik("Diesel", 140, 3000, 5000);
         samochody.add(new Samochod(silnik1, skrzynia1, new Pozycja(), "Opel Mokka X", "TSZ 69439"));
 
         Sprzeglo sprzeglo2 = new Sprzeglo("Sportowe", 12, 2500);
-        SkrzyniaBiegow skrzynia2 = new SkrzyniaBiegow("Manualna Sport", 35, 9000, sprzeglo2);
+        SkrzyniaBiegow skrzynia2 = new SkrzyniaBiegow("Manualna Sport", 35, 9000, sprzeglo2, 6);
         Silnik silnik2 = new Silnik("Benzyna 2.0", 125, 4500, 6500);
         samochody.add(new Samochod(silnik2, skrzynia2, new Pozycja(), "Audi A4", "KR 67890"));
 
         Sprzeglo sprzeglo3 = new Sprzeglo("Standardowe", 8, 1250);
-        SkrzyniaBiegow skrzynia3 = new SkrzyniaBiegow("6-Biegowa", 38, 6000, sprzeglo3);
+        SkrzyniaBiegow skrzynia3 = new SkrzyniaBiegow("6-Biegowa", 38, 6000, sprzeglo3, 6);
         Silnik silnik3 = new Silnik("Benzyna 1.6", 110, 3800, 5500);
         samochody.add(new Samochod(silnik3, skrzynia3, new Pozycja(), "Peugeot 208", "KR 12345"));
 
@@ -231,6 +246,7 @@ public class SamochodController implements SamochodListener{
         ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem());
 
         mapPane.setOnMouseClicked(event -> {
+            if (samochod == null) return;
             Pozycja cel = new Pozycja(event.getX(), event.getY());
             samochod.jedzDo(cel);
         });

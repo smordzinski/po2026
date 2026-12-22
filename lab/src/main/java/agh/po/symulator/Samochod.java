@@ -133,11 +133,9 @@ public class Samochod extends Thread{
         return model + " (" + nrRej + ")";
     }
 
-
-
     public static void main(String[] args) {
         Sprzeglo cierne = new Sprzeglo("cierne", 10, 1500);
-        SkrzyniaBiegow manualna = new SkrzyniaBiegow("manualna", 40, 7000, cierne);
+        SkrzyniaBiegow manualna = new SkrzyniaBiegow("manualna", 40, 7000, cierne, 6);
         Silnik diesel = new Silnik("diesel", 140, 3000, 5000);
         Pozycja aktualna = new Pozycja();
         Samochod opel = new Samochod(diesel, manualna, aktualna, "Opel Mokka", "KR 12345");

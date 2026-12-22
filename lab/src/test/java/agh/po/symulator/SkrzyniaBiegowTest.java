@@ -9,7 +9,7 @@ public class SkrzyniaBiegowTest {
     @Test
     public void zwiekszBieg() throws Exception {
         Sprzeglo sprzeglo = new Sprzeglo("Cierne", 15, 500);
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manualna", 40, 2000, sprzeglo);
+        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manualna", 40, 2000, sprzeglo, 6);
 
         assertThrows(Exception.class, () -> skrzynia.zwiekszBieg());
 
@@ -27,7 +27,7 @@ public class SkrzyniaBiegowTest {
     @Test
     public void zmniejszBieg() throws Exception {
         Sprzeglo sprzeglo = new Sprzeglo("Sprzęgło", 15, 500);
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manual", 40, 2000, sprzeglo);
+        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manual", 40, 2000, sprzeglo, 6);
 
         assertThrows(Exception.class, () -> skrzynia.zmniejszBieg());
 

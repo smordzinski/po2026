@@ -67,10 +67,10 @@ public class SkrzyniaBiegow extends Komponent{
         return aktualnyBieg;
     }
 
-    public SkrzyniaBiegow(String nazwa, int waga, float cena, Sprzeglo sprzeglo){
+    public SkrzyniaBiegow(String nazwa, int waga, float cena, Sprzeglo sprzeglo, int iloscBiegow){
         super(nazwa, waga, cena);
         this.aktualnyBieg = 0;
-        this.iloscBiegow = 6;
+        this.iloscBiegow = iloscBiegow;
         this.sprzeglo = sprzeglo;
     }
 }
